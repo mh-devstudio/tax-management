@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ট্যাক্স রেকর্ড ম্যানেজমেন্ট সিস্টেম</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f7f6; padding: 20px; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; background: #ffffff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        h2 { text-align: center; color: #2c3e50; margin-bottom: 20px; font-size: 24px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { font-weight: 600; margin-bottom: 5px; font-size: 14px; color: #4a5568; }
+        .form-group input, .form-group select { padding: 10px; border: 1px solid #cbd5e0; border-radius: 5px; font-size: 14px; outline: none; }
+        .form-group input:focus, .form-group select:focus { border-color: #3182ce; }
+        .btn-container { grid-column: 1 / -1; display: flex; gap: 10px; }
+        .btn-submit { flex: 1; padding: 12px; background-color: #2b6cb0; color: white; border: none; border-radius: 5px; font-weight: bold; font-size: 16px; cursor: pointer; }
+        .btn-submit:hover { background-color: #2c5282; }
+        .btn-cancel { padding: 12px 20px; background-color: #718096; color: white; border: none; border-radius: 5px; font-weight: bold; font-size: 16px; cursor: pointer; display: none; }
+        .btn-cancel:hover { background-color: #4a5568; }
+        .search-box { margin-top: 25px; margin-bottom: 15px; }
+        .search-box input { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 15px; outline: none; }
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; background: #fff; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+        th { background-color: #f7fafc; color: #4a5568; font-weight: 700; }
+        tr:hover { background-color: #f8fafc; }
+        .btn-edit { padding: 6px 12px; background-color: #dd6b20; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; margin-right: 5px; }
+        .btn-edit:hover { background-color: #c05621; }
+        .btn-delete { padding: 6px 12px; background-color: #e53e3e; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        .btn-delete:hover { background-color: #c53030; }
+        .no-data { text-align: center; color: #a0aec0; padding: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>ট্যাক্স তথ্য এন্ট্রি ও ব্যবস্থাপনা</h2>
+
+        <!-- ডাটা ইনপুট ও এডিট ফর্ম -->
+        <form id="taxForm">
+            <input type="hidden" id="editDocId">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="assessee">করদাতার নাম (Assessee)</label>
+                    <input type="text" id="assessee" required placeholder="নাম লিখুন">
+                </div>
+                <div class="form-group">
+                    <label for="drive">ড্রাইভ/প্রজেক্ট (Drive)</label>
+                    <input type="text" id="drive" placeholder="ড্রাইভের বিবরণ">
+                </div>
+                <div class="form-group">
+                    <label for="tin">TIN নম্বর</label>
+                    <input type="text" id="tin" placeholder="TIN নম্বর">
+                </div>
+                <div class="form-group">
+                    <label for="circle">সার্কেল (Circle)</label>
+                    <input type="text" id="circle" placeholder="সার্কেল">
+                </div>
+                <div class="form-group">
+                    <label for="zone">জোন (Zone)</label>
+                    <input type="text" id="zone" placeholder="জোন">
+                </div>
+                <div class="form-group">
+                    <label for="returnNo">রিটার্ন নম্বর</label>
+                    <input type="text" id="returnNo" placeholder="রিটার্ন নম্বর">
+                </div>
+                <div class="form-group">
+                    <label for="eReturn">e-Return স্ট্যাটাস</label>
+                    <select id="eReturn">
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label for="remarks">মন্তব্য (Remarks)</label>
+                    <input type="text" id="remarks" placeholder="অতিরিক্ত তথ্য">
+                </div>
+                <div class="btn-container">
+                    <button type="submit" id="submitBtn" class="btn-submit">অনলাইন ডাটাবেসে সেভ করুন</button>
+                    <button type="button" id="cancelBtn" class="btn-cancel" onclick="resetForm()">বাতিল করুন</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- সার্চ বার -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="নাম অথবা TIN দিয়ে খুঁজুন..." oninput="searchData()">
+        </div>
+
+        <!-- ডাটা টেবিল -->
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>করদাতার নাম</th>
+                        <th>ড্রাইভ</th>
+                        <th>TIN</th>
+                        <th>সার্কেল</th>
+                        <th>জোন</th>
+                        <th>রিটার্ন নং</th>
+                        <th>e-Return</th>
+                        <th>মন্তব্য</th>
+                        <th>অ্যাকশন</th>
+                    </tr>
+                </thead>
+                <tbody id="dataTable">
+                    <tr><td colspan="9" class="no-data">ডাটা লোড হচ্ছে...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs ও Script -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { 
+            getFirestore, 
+            collection, 
+            addDoc, 
+            updateDoc,
+            onSnapshot, 
+            deleteDoc, 
+            doc,
+            writeBatch 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // ⚠️ আপনার Firebase Console থেকে পাওয়া আসল কনফিগারেশনটি এখানে বসান:
+        const firebaseConfig = {
+            apiKey: "AIzaSyB8nRATLJwGDezrPjDJufzx_MO-GVcD3uI",
+            authDomain: "tax-database-app.firebaseapp.com",
+            projectId: "tax-database-app",
+            storageBucket: "tax-database-app.firebasestorage.app",
+            messagingSenderId: "500139131433",
+            appId: "1:500139131433:web:08eb08decf84a17b64d238"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const taxCollection = collection(db, "taxRecords");
+
+        let taxRecords = [];
+
+        const initialOldData = [
+            {"drive": "1", "assessee": "Shaikh Nazrul Islam", "tin": "2886 9380 3054", "circle": "54", "zone": "3", "returnNo": "65", "remarks": "OUT"},
+            {"drive": "1", "assessee": "Abu Yousuf Joarder", "tin": "6585 6368 7606", "circle": "158", "zone": "8", "returnNo": "21", "remarks": ""},
+            {"drive": "1", "assessee": "G.M. Khorshed Alam", "tin": "5622 2372 1805", "circle": "186", "zone": "9", "returnNo": "13", "remarks": ""},
+            {"drive": "1", "assessee": "Rawshan Ara Kabir", "tin": "7603 6977 7389", "circle": "499", "zone": "23", "returnNo": "52", "remarks": ""}
+        ];
+
+        async function autoUploadOldData() {
+            const batch = writeBatch(db);
+            initialOldData.forEach((item) => {
+                const docRef = doc(collection(db, "taxRecords"));
+                batch.set(docRef, {
+                    ...item,
+                    eReturn: item.eReturn || "Yes",
+                    createdAt: new Date()
+                });
+            });
+
+            try {
+                await batch.commit();
+                console.log("সবগুলো ডাটা ফায়ারবেসে আপলোড সম্পন্ন হয়েছে!");
+            } catch (error) {
+                console.error("ডাটা ইমপোর্টে সমস্যা: ", error);
+            }
+        }
+
+        // ১. ডাটা লোড
+        onSnapshot(taxCollection, (snapshot) => {
+            if (snapshot.empty) {
+                autoUploadOldData();
+                return;
+            }
+
+            taxRecords = [];
+            snapshot.forEach((doc) => {
+                taxRecords.push({ id: doc.id, ...doc.data() });
+            });
+            displayData(taxRecords);
+        }, (error) => {
+            console.error("ডাটা লোড করতে সমস্যা হয়েছে: ", error);
+            document.getElementById('dataTable').innerHTML = `<tr><td colspan="9" class="no-data" style="color:red;">ডাটা কানেক্ট করা সম্ভব হয়নি! API Key চেক করুন।</td></tr>`;
+        });
+
+        // ২. ডাটা সেভ এবং আপডেট (Edit Logic)
+        document.getElementById('taxForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const docId = document.getElementById('editDocId').value;
+            const recordData = {
+                assessee: document.getElementById('assessee').value.trim(),
+                drive: document.getElementById('drive').value.trim(),
+                tin: document.getElementById('tin').value.trim(),
+                circle: document.getElementById('circle').value.trim(),
+                zone: document.getElementById('zone').value.trim(),
+                returnNo: document.getElementById('returnNo').value.trim(),
+                eReturn: document.getElementById('eReturn').value,
+                remarks: document.getElementById('remarks').value.trim()
+            };
+
+            try {
+                if (docId) {
+                    // তথ্য আপডেট
+                    await updateDoc(doc(db, "taxRecords", docId), recordData);
+                    alert("তথ্য সফলভাবে আপডেট করা হয়েছে!");
+                } else {
+                    // নতুন তথ্য সেভ
+                    recordData.createdAt = new Date();
+                    await addDoc(taxCollection, recordData);
+                    alert("নতুন তথ্য সফলভাবে সেভ করা হয়েছে!");
+                }
+                resetForm();
+            } catch (error) {
+                alert("সমস্যা হয়েছে: " + error.message);
+            }
+        });
+
+        // ৩. তথ্য এডিটের জন্য ফর্মে নিয়ে আসা
+        window.editRecord = function(id) {
+            const item = taxRecords.find(r => r.id === id);
+            if (!item) return;
+
+            document.getElementById('editDocId').value = item.id;
+            document.getElementById('assessee').value = item.assessee || '';
+            document.getElementById('drive').value = item.drive || '';
+            document.getElementById('tin').value = item.tin || '';
+            document.getElementById('circle').value = item.circle || '';
+            document.getElementById('zone').value = item.zone || '';
+            document.getElementById('returnNo').value = item.returnNo || '';
+            document.getElementById('eReturn').value = item.eReturn || 'Yes';
+            document.getElementById('remarks').value = item.remarks || '';
+
+            // বাটন পরিবর্তন
+            document.getElementById('submitBtn').innerText = "তথ্য আপডেট করুন";
+            document.getElementById('submitBtn').style.backgroundColor = "#dd6b20";
+            document.getElementById('cancelBtn').style.display = "block";
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // ফর্ম রিসেট
+        window.resetForm = function() {
+            document.getElementById('taxForm').reset();
+            document.getElementById('editDocId').value = '';
+            document.getElementById('submitBtn').innerText = "অনলাইন ডাটাবেসে সেভ করুন";
+            document.getElementById('submitBtn').style.backgroundColor = "#2b6cb0";
+            document.getElementById('cancelBtn').style.display = "none";
+        };
+
+        // ৪. টেবিল রেন্ডার
+        window.displayData = function(dataToRender = taxRecords) {
+            const tableBody = document.getElementById('dataTable');
+            tableBody.innerHTML = '';
+
+            if (dataToRender.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="9" class="no-data">কোনো তথ্য পাওয়া যায়নি!</td></tr>`;
+                return;
+            }
+
+            dataToRender.forEach((item) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${item.assessee || '-'}</strong></td>
+                    <td>${item.drive || '-'}</td>
+                    <td>${item.tin || '-'}</td>
+                    <td>${item.circle || '-'}</td>
+                    <td>${item.zone || '-'}</td>
+                    <td>${item.returnNo || '-'}</td>
+                    <td>${item.eReturn || '-'}</td>
+                    <td>${item.remarks || '-'}</td>
+                    <td>
+                        <button class="btn-edit" onclick="editRecord('${item.id}')">এডিট</button>
+                        <button class="btn-delete" onclick="deleteRecord('${item.id}')">ডিলিট</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        };
+
+        // ৫. ডাটা ডিলিট
+        window.deleteRecord = async function(id) {
+            if (confirm("আপনি কি নিশ্চিত যে এই রেকর্ডটি মুছে ফেলতে চান?")) {
+                try {
+                    await deleteDoc(doc(db, "taxRecords", id));
+                } catch (error) {
+                    alert("ডাটা মুছে ফেলা সম্ভব হয়নি: " + error.message);
+                }
+            }
+        };
+
+        // ৬. সার্চ
+        window.searchData = function() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const filtered = taxRecords.filter(item => 
+                (item.assessee && item.assessee.toLowerCase().includes(query)) || 
+                (item.tin && item.tin.toLowerCase().includes(query))
+            );
+            displayData(filtered);
+        };
+    </script>
+</body>
+</html>
