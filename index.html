@@ -3,10 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ট্যাক্স রেকর্ড ম্যানেজমেন্ট সিস্টেম</title>
+    <meta name="author" content="MD.MEHDI HASAN">
+    <meta name="github-id" content="mh-devstudio">
+    <title>ট্যাক্স রেকর্ড ম্যানেজমেন্ট সিস্টেম | MH DEVSTUDIO</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f4f7f6; padding: 20px; color: #333; }
+        body { background-color: #f4f7f6; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+
+        .page-main { flex: 1; padding: 20px; }
         .container { max-width: 1200px; margin: 0 auto; background: #ffffff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
         h2 { text-align: center; color: #2c3e50; margin-bottom: 20px; font-size: 24px; }
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
@@ -31,87 +35,518 @@
         .btn-delete { padding: 6px 12px; background-color: #e53e3e; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
         .btn-delete:hover { background-color: #c53030; }
         .no-data { text-align: center; color: #a0aec0; padding: 20px; }
+
+        /* সবার নিচে ডেভেলপার ফুটার সেকশন */
+        .mh-footer-wrapper {
+            background: radial-gradient(circle at top right, #232018 0%, #0d1322 50%, #090d16 100%);
+            border-top: 1px solid rgba(212, 175, 55, 0.35);
+            color: #ffffff;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .mh-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .mh-topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            gap: 15px;
+        }
+
+        .mh-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .mh-logo-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid #d4af37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #f3d06b;
+            font-size: 16px;
+            background: rgba(212, 175, 55, 0.12);
+        }
+
+        .mh-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .mh-brand-text strong {
+            font-size: 20px;
+            color: #f3d06b;
+            letter-spacing: 1px;
+        }
+
+        .mh-brand-text span {
+            font-size: 9px;
+            color: #cbd5e1;
+            letter-spacing: 2px;
+        }
+
+        .mh-nav {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .mh-nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .mh-nav a:hover, .mh-nav a.active {
+            color: #f3d06b;
+        }
+
+        .mh-top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .mh-phone-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #e2e8f0;
+            text-decoration: none;
+        }
+
+        .mh-hire-btn {
+            background: linear-gradient(135deg, #2a2416, #1c1912);
+            border: 1px solid #d4af37;
+            color: #f3d06b;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .mh-hire-btn:hover {
+            background: linear-gradient(135deg, #f3d06b, #c59b27);
+            color: #0b0f19;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .mh-hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 0;
+            gap: 30px;
+        }
+
+        .mh-hero-info {
+            flex: 1 1 520px;
+        }
+
+        .mh-dev-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            color: #e2e8f0;
+            margin-bottom: 16px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .mh-dev-badge:hover {
+            background: rgba(212, 175, 55, 0.22);
+        }
+
+        .mh-dev-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #f3d06b;
+            border-radius: 50%;
+        }
+
+        .mh-dev-badge strong {
+            color: #f3d06b;
+        }
+
+        .mh-title {
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .mh-title span {
+            background: linear-gradient(90deg, #f3d06b, #c59b27);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mh-subtitle {
+            font-size: 18px;
+            font-weight: 600;
+            color: #f8fafc;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .mh-desc {
+            font-size: 14px;
+            color: #94a3b8;
+            max-width: 520px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .mh-contact-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .mh-chip {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: border-color 0.3s;
+        }
+
+        .mh-chip:hover {
+            border-color: #d4af37;
+        }
+
+        .mh-chip strong {
+            color: #f3d06b;
+        }
+
+        .mh-cta-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f3d06b, #c59b27);
+            color: #0b0f19;
+            font-weight: 700;
+            padding: 11px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-dark {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-weight: 600;
+            padding: 11px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .mh-hero-visual {
+            flex: 1 1 360px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mh-glass-card {
+            width: 100%;
+            max-width: 430px;
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.65), rgba(15, 23, 42, 0.85));
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .mh-window-dots {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .mh-window-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .mh-code-box {
+            background: rgba(9, 13, 22, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .mh-code-box a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .mh-code-box a:hover {
+            text-decoration: underline;
+        }
+
+        .mh-emblem-badge {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #2a2211, #0f1420);
+            border: 3px solid #f3d06b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 900;
+            color: #f3d06b;
+            box-shadow: 0 0 25px rgba(243, 208, 107, 0.45);
+            margin: -32px 0 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mh-tech-bar {
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 14px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .tech-tag {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mh-copyright {
+            text-align: center;
+            padding: 16px 20px;
+            font-size: 13px;
+            color: #94a3b8;
+            background: #060911;
+        }
+
+        .mh-copyright a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .mh-copyright a:hover {
+            color: #f3d06b;
+        }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h2>ট্যাক্স তথ্য এন্ট্রি ও ব্যবস্থাপনা</h2>
+    <div class="page-main">
+        <div class="container">
+            <h2>ট্যাক্স তথ্য এন্ট্রি ও ব্যবস্থাপনা</h2>
 
-        <!-- ডাটা ইনপুট ও এডিট ফর্ম -->
-        <form id="taxForm">
-            <input type="hidden" id="editDocId">
-            <div class="form-grid">
-                <div class="form-group">
-                    <label for="assessee">করদাতার নাম (Assessee)</label>
-                    <input type="text" id="assessee" required placeholder="নাম লিখুন">
+            <!-- ডাটা ইনপুট ও এডিট ফর্ম -->
+            <form id="taxForm">
+                <input type="hidden" id="editDocId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="assessee">করদাতার নাম (Assessee)</label>
+                        <input type="text" id="assessee" required placeholder="নাম লিখুন">
+                    </div>
+                    <div class="form-group">
+                        <label for="drive">ড্রাইভ/প্রজেক্ট (Drive)</label>
+                        <input type="text" id="drive" placeholder="ড্রাইভের বিবরণ">
+                    </div>
+                    <div class="form-group">
+                        <label for="tin">TIN নম্বর</label>
+                        <input type="text" id="tin" placeholder="TIN নম্বর">
+                    </div>
+                    <div class="form-group">
+                        <label for="circle">সার্কেল (Circle)</label>
+                        <input type="text" id="circle" placeholder="সার্কেল">
+                    </div>
+                    <div class="form-group">
+                        <label for="zone">জোন (Zone)</label>
+                        <input type="text" id="zone" placeholder="জোন">
+                    </div>
+                    <div class="form-group">
+                        <label for="returnNo">রিটার্ন নম্বর</label>
+                        <input type="text" id="returnNo" placeholder="রিটার্ন নম্বর">
+                    </div>
+                    <div class="form-group">
+                        <label for="eReturn">e-Return স্ট্যাটাস</label>
+                        <select id="eReturn">
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label for="remarks">মন্তব্য (Remarks)</label>
+                        <input type="text" id="remarks" placeholder="অতিরিক্ত তথ্য">
+                    </div>
+                    <div class="btn-container">
+                        <button type="submit" id="submitBtn" class="btn-submit">অনলাইন ডাটাবেসে সেভ করুন</button>
+                        <button type="button" id="cancelBtn" class="btn-cancel" onclick="resetForm()">বাতিল করুন</button>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="drive">ড্রাইভ/প্রজেক্ট (Drive)</label>
-                    <input type="text" id="drive" placeholder="ড্রাইভের বিবরণ">
-                </div>
-                <div class="form-group">
-                    <label for="tin">TIN নম্বর</label>
-                    <input type="text" id="tin" placeholder="TIN নম্বর">
-                </div>
-                <div class="form-group">
-                    <label for="circle">সার্কেল (Circle)</label>
-                    <input type="text" id="circle" placeholder="সার্কেল">
-                </div>
-                <div class="form-group">
-                    <label for="zone">জোন (Zone)</label>
-                    <input type="text" id="zone" placeholder="জোন">
-                </div>
-                <div class="form-group">
-                    <label for="returnNo">রিটার্ন নম্বর</label>
-                    <input type="text" id="returnNo" placeholder="রিটার্ন নম্বর">
-                </div>
-                <div class="form-group">
-                    <label for="eReturn">e-Return স্ট্যাটাস</label>
-                    <select id="eReturn">
-                        <option value="Yes">Yes</option>
-                        <option value="No">No</option>
-                        <option value="Pending">Pending</option>
-                    </select>
-                </div>
-                <div class="form-group" style="grid-column: span 2;">
-                    <label for="remarks">মন্তব্য (Remarks)</label>
-                    <input type="text" id="remarks" placeholder="অতিরিক্ত তথ্য">
-                </div>
-                <div class="btn-container">
-                    <button type="submit" id="submitBtn" class="btn-submit">অনলাইন ডাটাবেসে সেভ করুন</button>
-                    <button type="button" id="cancelBtn" class="btn-cancel" onclick="resetForm()">বাতিল করুন</button>
-                </div>
+            </form>
+
+            <!-- সার্চ বার -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="নাম অথবা TIN দিয়ে খুঁজুন..." oninput="searchData()">
             </div>
-        </form>
 
-        <!-- সার্চ বার -->
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="নাম অথবা TIN দিয়ে খুঁজুন..." oninput="searchData()">
-        </div>
-
-        <!-- ডাটা টেবিল -->
-        <div class="table-responsive">
-            <table>
-                <thead>
-                    <tr>
-                        <th>করদাতার নাম</th>
-                        <th>ড্রাইভ</th>
-                        <th>TIN</th>
-                        <th>সার্কেল</th>
-                        <th>জোন</th>
-                        <th>রিটার্ন নং</th>
-                        <th>e-Return</th>
-                        <th>মন্তব্য</th>
-                        <th>অ্যাকশন</th>
-                    </tr>
-                </thead>
-                <tbody id="dataTable">
-                    <tr><td colspan="9" class="no-data">ডাটা লোড হচ্ছে...</td></tr>
-                </tbody>
-            </table>
+            <!-- ডাটা টেবিল -->
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>করদাতার নাম</th>
+                            <th>ড্রাইভ</th>
+                            <th>TIN</th>
+                            <th>সার্কেল</th>
+                            <th>জোন</th>
+                            <th>রিটার্ন নং</th>
+                            <th>e-Return</th>
+                            <th>মন্তব্য</th>
+                            <th>অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTable">
+                        <tr><td colspan="9" class="no-data">ডাটা লোড হচ্ছে...</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
+
+    <!-- সবার নিচে ডেভেলপার ফুটার -->
+    <footer class="mh-footer-wrapper" id="mh-developer-footer">
+        <div class="mh-container">
+            <div class="mh-topbar">
+                <a href="https://github.com/mh-devstudio" target="_blank" rel="noopener noreferrer" class="mh-brand">
+                    <div class="mh-logo-circle">MH</div>
+                    <div class="mh-brand-text">
+                        <strong>MH</strong>
+                        <span>DEVSTUDIO</span>
+                    </div>
+                </a>
+
+                <nav class="mh-nav">
+                    <a href="#" class="active">Home</a>
+                    <a href="#taxForm">Tax Entry</a>
+                    <a href="#searchInput">Search</a>
+                    <a href="https://github.com/mh-devstudio" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </nav>
+
+                <div class="mh-top-actions">
+                    <a href="tel:01338315586" class="mh-phone-pill">📞 01338315586</a>
+                    <a href="https://www.facebook.com/share/1CAFN8qcne/" target="_blank" rel="noopener noreferrer" class="mh-hire-btn">Hire Me</a>
+                </div>
+            </div>
+
+            <div class="mh-hero">
+                <div class="mh-hero-info">
+                    <a href="https://github.com/mh-devstudio" target="_blank" rel="noopener noreferrer" class="mh-dev-badge">
+                        <span class="dot"></span>
+                        GITHUB ID: <strong>mh-devstudio</strong>
+                    </a>
+
+                    <h2 class="mh-title"><span>MD.MEHDI</span> HASAN</h2>
+                    <p class="mh-subtitle">Full-Stack Developer &amp; Tech Architect<br>Founder of MH DEVSTUDIO</p>
+                    <p class="mh-desc">Building high-performance, cutting-edge web applications and digital experiences with precision and speed.</p>
+
+                    <div class="mh-contact-chips">
+                        <a href="mailto:mdmehadihasangb@gmail.com" class="mh-chip">✉️ mdmehadihasangb@gmail.com</a>
+                        <a href="tel:01338315586" class="mh-chip">📞 01338315586</a>
+                        <a href="https://github.com/mh-devstudio" target="_blank" rel="noopener noreferrer" class="mh-chip"><strong>GitHub ID:</strong> mh-devstudio</a>
+                    </div>
+
+                    <div class="mh-cta-group">
+                        <a href="https://github.com/mh-devstudio" target="_blank" rel="noopener noreferrer" class="btn-gold">GitHub Profile</a>
+                        <a href="https://www.facebook.com/share/1CAFN8qcne/" target="_blank" rel="noopener noreferrer" class="btn-dark">Contact Me</a>
+                    </div>
+                </div>
+
+                <div class="mh-hero-visual">
+                    <div class="mh-glass-card">
+                        <div class="mh-window-dots">
+                            <span style="background:#ef4444;"></span>
+                            <span style="background:#f59e0b;"></span>
+                            <span style="background:#10b981;"></span>
+                        </div>
+                        <div class="mh-code-box">
+                            <div><span style="color:#f3d06b;">const</span> developer = {</div>
+                            <div>&nbsp;&nbsp;name: <span style="color:#38bdf8;">"MD.MEHDI HASAN"</span>,</div>
+                            <div>&nbsp;&nbsp;githubId: <span style="color:#38bdf8;">"mh-devstudio"</span>,</div>
+                            <div>&nbsp;&nbsp;githubLink: <a href="https://github.com/mh-devstudio" target="_blank" rel="noopener noreferrer">"https://github.com/mh-devstudio"</a>,</div>
+                            <div>&nbsp;&nbsp;phone: <span style="color:#34d399;">"01338315586"</span></div>
+                            <div>};</div>
+                        </div>
+                        <div class="mh-emblem-badge">MH</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mh-tech-bar">
+            <span class="tech-tag" style="color:#38bdf8;">⚛️ React</span>
+            <span class="tech-tag" style="color:#4ade80;">🟢 Node.js</span>
+            <span class="tech-tag" style="color:#facc15;">🐍 Python</span>
+            <span class="tech-tag" style="color:#fb923c;">🟧 HTML5</span>
+            <span class="tech-tag" style="color:#60a5fa;">🟦 CSS3</span>
+            <span class="tech-tag" style="color:#fde047;">🟨 JS</span>
+        </div>
+
+        <div class="mh-copyright">
+            &copy; 2026 MH DEVSTUDIO | Developer: <strong>MD.MEHDI HASAN</strong> | GitHub ID: <a href="https://github.com/mh-devstudio" target="_blank" rel="noopener noreferrer"><strong>mh-devstudio</strong></a> |
+            <a href="mailto:mdmehadihasangb@gmail.com">mdmehadihasangb@gmail.com</a> |
+            <a href="tel:01338315586">01338315586</a>
+        </div>
+    </footer>
 
     <!-- Firebase SDKs ও Script -->
     <script type="module">
@@ -127,7 +562,6 @@
             writeBatch 
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // ⚠️ আপনার Firebase Console থেকে পাওয়া আসল কনফিগারেশনটি এখানে বসান:
         const firebaseConfig = {
             apiKey: "AIzaSyB8nRATLJwGDezrPjDJufzx_MO-GVcD3uI",
             authDomain: "tax-database-app.firebaseapp.com",
@@ -163,13 +597,11 @@
 
             try {
                 await batch.commit();
-                console.log("সবগুলো ডাটা ফায়ারবেসে আপলোড সম্পন্ন হয়েছে!");
             } catch (error) {
                 console.error("ডাটা ইমপোর্টে সমস্যা: ", error);
             }
         }
 
-        // ১. ডাটা লোড
         onSnapshot(taxCollection, (snapshot) => {
             if (snapshot.empty) {
                 autoUploadOldData();
@@ -182,11 +614,10 @@
             });
             displayData(taxRecords);
         }, (error) => {
-            console.error("ডাটা লোড করতে সমস্যা হয়েছে: ", error);
-            document.getElementById('dataTable').innerHTML = `<tr><td colspan="9" class="no-data" style="color:red;">ডাটা কানেক্ট করা সম্ভব হয়নি! API Key চেক করুন।</td></tr>`;
+            console.error("ডাটা লোড করতে সমস্যা হয়েছে: ", error);
+            document.getElementById('dataTable').innerHTML = `<tr><td colspan="9" class="no-data" style="color:red;">ডাটা কানেক্ট করা সম্ভব হয়নি! API Key বা Rules চেক করুন।</td></tr>`;
         });
 
-        // ২. ডাটা সেভ এবং আপডেট (Edit Logic)
         document.getElementById('taxForm').addEventListener('submit', async function(e) {
             e.preventDefault();
 
@@ -204,22 +635,19 @@
 
             try {
                 if (docId) {
-                    // তথ্য আপডেট
                     await updateDoc(doc(db, "taxRecords", docId), recordData);
-                    alert("তথ্য সফলভাবে আপডেট করা হয়েছে!");
+                    alert("তথ্য সফলভাবে আপডেট করা হয়েছে!");
                 } else {
-                    // নতুন তথ্য সেভ
                     recordData.createdAt = new Date();
                     await addDoc(taxCollection, recordData);
-                    alert("নতুন তথ্য সফলভাবে সেভ করা হয়েছে!");
+                    alert("নতুন তথ্য সফলভাবে সেভ করা হয়েছে!");
                 }
                 resetForm();
             } catch (error) {
-                alert("সমস্যা হয়েছে: " + error.message);
+                alert("সমস্যা হয়েছে: " + error.message);
             }
         });
 
-        // ৩. তথ্য এডিটের জন্য ফর্মে নিয়ে আসা
         window.editRecord = function(id) {
             const item = taxRecords.find(r => r.id === id);
             if (!item) return;
@@ -234,7 +662,6 @@
             document.getElementById('eReturn').value = item.eReturn || 'Yes';
             document.getElementById('remarks').value = item.remarks || '';
 
-            // বাটন পরিবর্তন
             document.getElementById('submitBtn').innerText = "তথ্য আপডেট করুন";
             document.getElementById('submitBtn').style.backgroundColor = "#dd6b20";
             document.getElementById('cancelBtn').style.display = "block";
@@ -242,7 +669,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
-        // ফর্ম রিসেট
         window.resetForm = function() {
             document.getElementById('taxForm').reset();
             document.getElementById('editDocId').value = '';
@@ -251,13 +677,12 @@
             document.getElementById('cancelBtn').style.display = "none";
         };
 
-        // ৪. টেবিল রেন্ডার
         window.displayData = function(dataToRender = taxRecords) {
             const tableBody = document.getElementById('dataTable');
             tableBody.innerHTML = '';
 
             if (dataToRender.length === 0) {
-                tableBody.innerHTML = `<tr><td colspan="9" class="no-data">কোনো তথ্য পাওয়া যায়নি!</td></tr>`;
+                tableBody.innerHTML = `<tr><td colspan="9" class="no-data">কোনো তথ্য পাওয়া যায়নি!</td></tr>`;
                 return;
             }
 
@@ -281,18 +706,16 @@
             });
         };
 
-        // ৫. ডাটা ডিলিট
         window.deleteRecord = async function(id) {
             if (confirm("আপনি কি নিশ্চিত যে এই রেকর্ডটি মুছে ফেলতে চান?")) {
                 try {
                     await deleteDoc(doc(db, "taxRecords", id));
                 } catch (error) {
-                    alert("ডাটা মুছে ফেলা সম্ভব হয়নি: " + error.message);
+                    alert("ডাটা মুছে ফেলা সম্ভব হয়নি: " + error.message);
                 }
             }
         };
 
-        // ৬. সার্চ
         window.searchData = function() {
             const query = document.getElementById('searchInput').value.toLowerCase().trim();
             const filtered = taxRecords.filter(item => 
