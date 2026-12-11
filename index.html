@@ -1,48 +1,714 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="MD.MEHDI HASAN">
     <meta name="github-id" content="mh-devstudio">
-    <title>ট্যাক্স রেকর্ড ম্যানেজমেন্ট সিস্টেম | MH DEVSTUDIO</title>
+    <title>Tax Information Entry &amp; Management | MH DEVSTUDIO</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f4f7f6; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-        .page-main { flex: 1; padding: 20px; }
-        .container { max-width: 1200px; margin: 0 auto; background: #ffffff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
-        h2 { text-align: center; color: #2c3e50; margin-bottom: 20px; font-size: 24px; }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
-        .form-group { display: flex; flex-direction: column; }
-        .form-group label { font-weight: 600; margin-bottom: 5px; font-size: 14px; color: #4a5568; }
-        .form-group input, .form-group select { padding: 10px; border: 1px solid #cbd5e0; border-radius: 5px; font-size: 14px; outline: none; }
-        .form-group input:focus, .form-group select:focus { border-color: #3182ce; }
-        .btn-container { grid-column: 1 / -1; display: flex; gap: 10px; }
-        .btn-submit { flex: 1; padding: 12px; background-color: #2b6cb0; color: white; border: none; border-radius: 5px; font-weight: bold; font-size: 16px; cursor: pointer; }
-        .btn-submit:hover { background-color: #2c5282; }
-        .btn-cancel { padding: 12px 20px; background-color: #718096; color: white; border: none; border-radius: 5px; font-weight: bold; font-size: 16px; cursor: pointer; display: none; }
-        .btn-cancel:hover { background-color: #4a5568; }
-        .search-box { margin-top: 25px; margin-bottom: 15px; }
-        .search-box input { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 15px; outline: none; }
-        .table-responsive { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; background: #fff; }
-        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
-        th { background-color: #f7fafc; color: #4a5568; font-weight: 700; }
-        tr:hover { background-color: #f8fafc; }
-        .btn-edit { padding: 6px 12px; background-color: #dd6b20; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; margin-right: 5px; }
-        .btn-edit:hover { background-color: #c05621; }
-        .btn-delete { padding: 6px 12px; background-color: #e53e3e; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
-        .btn-delete:hover { background-color: #c53030; }
-        .no-data { text-align: center; color: #a0aec0; padding: 20px; }
+        body {
+            background-color: #eaf3fc;
+            color: #1e293b;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
 
-        /* সবার নিচে ডেভেলপার ফুটার সেকশন */
+        .page-main {
+            flex: 1;
+            padding: 16px 12px 24px;
+        }
+
+        .top-system-card {
+            max-width: 1220px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #e7f3ff 0%, #f7fbff 32%, #ffffff 78%, #eaf5ff 100%);
+            border: 3px solid #0284c7;
+            border-radius: 16px;
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+            overflow: hidden;
+        }
+
+        .nk-header {
+            position: relative;
+            background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 72%, #e6f2ff 100%);
+            padding: 14px 22px 16px;
+            border-bottom: 3px solid #0b4ea2;
+            overflow: hidden;
+        }
+
+        .nk-header-inner {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .nk-exact-logo-svg {
+            width: 100%;
+            max-width: 740px;
+            height: auto;
+            display: block;
+        }
+
+        .nk-header-visual {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            background: #eef6ff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 10px;
+            padding: 8px 12px;
+        }
+
+        .nk-chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            height: 36px;
+        }
+
+        .nk-chart-bars span {
+            width: 6px;
+            border-radius: 2px 2px 0 0;
+            background: linear-gradient(180deg, #0095f6, #062568);
+        }
+
+        .nk-chart-bars span:nth-child(1) { height: 35%; }
+        .nk-chart-bars span:nth-child(2) { height: 55%; }
+        .nk-chart-bars span:nth-child(3) { height: 78%; }
+        .nk-chart-bars span:nth-child(4) { height: 100%; }
+
+        .nk-form-area {
+            padding: 20px 20px 6px;
+        }
+
+        .nk-list-area {
+            padding: 0 20px 14px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .input-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
+            border: 1.5px solid #22c55e;
+            border-radius: 10px;
+            padding: 8px 10px 10px;
+            box-shadow: 0 3px 10px rgba(2, 132, 199, 0.1);
+        }
+
+        .input-card:focus-within {
+            border-color: #15803d;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+        }
+
+        .card-label-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 7px;
+        }
+
+        .green-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(21, 128, 61, 0.35);
+        }
+
+        .card-label-row label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0b2e66;
+            cursor: pointer;
+        }
+
+        .field-control-box {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 7px;
+        }
+
+        .field-control-box input {
+            width: 100%;
+            padding: 8px 10px;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            outline: none;
+        }
+
+        .field-control-box input::placeholder {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .save-action-strip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 14px 0 18px;
+            position: relative;
+        }
+
+        .save-action-strip::before,
+        .save-action-strip::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, #16a34a, #86efac);
+            border-radius: 2px;
+        }
+
+        .save-action-strip::after {
+            background: linear-gradient(270deg, #16a34a, #86efac);
+        }
+
+        .btn-save-online {
+            background: linear-gradient(180deg, #4ade80 0%, #16a34a 52%, #15803d 100%);
+            color: #ffffff;
+            border: 2px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 9px 28px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(21, 128, 61, 0.38);
+            transition: transform 0.15s;
+        }
+
+        .btn-save-online:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-cancel-mode {
+            background: #64748b;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+        }
+
+        .toolbar-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .toolbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .total-counter-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .total-counter-box .count-num {
+            color: #1d4ed8;
+            font-size: 20px;
+        }
+
+        .filter-drawer-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+            border: 2px solid #22c55e;
+            border-radius: 8px;
+            padding: 5px 10px;
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.18);
+        }
+
+        .filter-drawer-wrap span.filter-badge {
+            font-size: 14px;
+            font-weight: 800;
+            color: #15803d;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .filter-drawer-wrap select {
+            border: 1px solid #86efac;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+            background: #ffffff;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .btn-print-top {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 55%, #0369a1 100%);
+            color: #ffffff;
+            border: 2px solid #bae6fd;
+            border-radius: 9px;
+            padding: 8px 20px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+            transition: transform 0.15s;
+        }
+
+        .btn-print-top:hover {
+            transform: translateY(-1px);
+        }
+
+        .search-bar-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-icon-left {
+            padding-left: 12px;
+            font-size: 16px;
+            color: #1d4ed8;
+            pointer-events: none;
+        }
+
+        .search-bar-wrap input {
+            width: 100%;
+            padding: 10px 14px;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1e293b;
+            outline: none;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            overflow-y: visible;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            background: linear-gradient(180deg, #2b7de9 0%, #1557b0 100%);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 10px;
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.25);
+            white-space: nowrap;
+        }
+
+        thead th:last-child {
+            border-right: none;
+        }
+
+        tbody td {
+            padding: 9px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0f172a;
+            text-align: center;
+            border-bottom: 1px solid #dbeafe;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        tbody td:last-child {
+            border-right: none;
+            white-space: nowrap;
+        }
+
+        tbody td.col-name {
+            text-align: left;
+            font-weight: 700;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8fbff;
+        }
+
+        tbody tr:hover {
+            background-color: #eff6ff;
+        }
+
+        .status-pill-yes {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .status-pill-other {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #fef9c3;
+            color: #854d0e;
+            border: 1px solid #fde047;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .row-action-box {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-row-setting {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(180deg, #71717a 0%, #3f3f46 52%, #27272a 100%);
+            color: #ffffff;
+            border: 1.5px solid #a1a1aa;
+            border-radius: 7px;
+            padding: 5px 11px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 6px rgba(15, 23, 42, 0.28);
+            transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+        }
+
+        .btn-row-setting:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 10px rgba(15, 23, 42, 0.35);
+        }
+
+        .btn-row-setting svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            transition: transform 0.25s ease;
+        }
+
+        .btn-row-setting[aria-expanded="true"] svg {
+            transform: rotate(60deg);
+        }
+
+        .row-action-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 6px);
+            background: #ffffff;
+            border: 1.5px solid #0284c7;
+            border-radius: 10px;
+            padding: 6px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+            z-index: 40;
+            flex-direction: row;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .row-action-menu.open {
+            display: inline-flex;
+        }
+
+        .btn-row-edit {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+            color: #1e3a8a;
+            border: 1px solid #60a5fa;
+            border-radius: 7px;
+            padding: 4px 10px 4px 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.12s, background 0.12s;
+        }
+
+        .btn-row-edit:hover {
+            background: #bfdbfe;
+            transform: translateY(-1px);
+        }
+
+        .btn-row-delete {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
+            color: #991b1b;
+            border: 1px solid #f87171;
+            border-radius: 7px;
+            padding: 4px 10px 4px 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.12s, background 0.12s;
+        }
+
+        .btn-row-delete:hover {
+            background: #fecaca;
+            transform: translateY(-1px);
+        }
+
+        .action-badge-svg {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        /* Custom Delete Password Modal */
+        .pw-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(2px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .pw-modal-backdrop.open {
+            display: flex;
+        }
+
+        .pw-modal-card {
+            width: 100%;
+            max-width: 380px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 2.5px solid #0284c7;
+            border-radius: 14px;
+            padding: 22px 20px 20px;
+            box-shadow: 0 22px 48px rgba(15, 23, 42, 0.35);
+            animation: pwModalPop 0.16s ease-out;
+        }
+
+        @keyframes pwModalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .pw-modal-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .pw-modal-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .pw-modal-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .pw-modal-desc {
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .pw-input-wrap input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #93c5fd;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 6px;
+            text-align: center;
+            color: #0f172a;
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .pw-input-wrap input:focus {
+            border-color: #0284c7;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+        }
+
+        .pw-input-wrap input.error {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
+        }
+
+        .pw-error-msg {
+            min-height: 18px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #dc2626;
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        .pw-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .pw-btn-cancel {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1.5px solid #cbd5e1;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .pw-btn-cancel:hover {
+            background: #e2e8f0;
+        }
+
+        .pw-btn-confirm {
+            padding: 8px 18px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
+        }
+
+        .pw-btn-confirm:hover {
+            filter: brightness(1.05);
+        }
+
+        .no-data {
+            text-align: center !important;
+            color: #64748b !important;
+            padding: 20px !important;
+        }
+
+        .bottom-color-wave {
+            height: 24px;
+            background: linear-gradient(90deg, #16a34a 0%, #0284c7 35%, #4ade80 68%, #1d4ed8 100%);
+            border-top: 2px solid #86efac;
+        }
+
+        .print-only-header {
+            display: none;
+        }
+
+        @media (max-width: 980px) {
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            .nk-header-visual {
+                display: none;
+            }
+        }
+
         .mh-footer-wrapper {
             background: radial-gradient(circle at top right, #232018 0%, #0d1322 50%, #090d16 100%);
             border-top: 1px solid rgba(212, 175, 55, 0.35);
             color: #ffffff;
             width: 100%;
-            margin-top: 40px;
+            margin-top: 36px;
         }
 
         .mh-container {
@@ -379,91 +1045,301 @@
         .mh-copyright a:hover {
             color: #f3d06b;
         }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .page-main {
+                padding: 0 !important;
+            }
+            .top-system-card {
+                border: none !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+            }
+            .nk-header,
+            .nk-form-area,
+            .toolbar-row,
+            .search-bar-wrap,
+            .bottom-color-wave,
+            .mh-footer-wrapper,
+            .th-actions,
+            .td-actions,
+            .pw-modal-backdrop {
+                display: none !important;
+            }
+            .print-only-header {
+                display: block !important;
+                text-align: center;
+                margin-bottom: 12px;
+                padding-bottom: 8px;
+                border-bottom: 2px solid #000;
+            }
+            .print-only-header h2 {
+                font-size: 20px;
+                color: #000;
+            }
+            .print-only-header p {
+                font-size: 12px;
+                color: #333;
+                margin-top: 3px;
+            }
+            .table-wrap {
+                border: 1px solid #000 !important;
+                overflow: visible !important;
+            }
+            thead th {
+                background: #e2e8f0 !important;
+                color: #000000 !important;
+                border: 1px solid #000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            tbody td {
+                border: 1px solid #000 !important;
+                color: #000000 !important;
+                background: #ffffff !important;
+            }
+        }
     </style>
 </head>
 <body>
 
     <div class="page-main">
-        <div class="container">
-            <h2>ট্যাক্স তথ্য এন্ট্রি ও ব্যবস্থাপনা</h2>
+        <div class="top-system-card">
+            <header class="nk-header">
+                <div class="nk-header-inner">
+                    <svg class="nk-exact-logo-svg" viewBox="0 0 820 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="N.I. KHAN &amp; ASSOCIATES - TAXES, COMPANY MATTERS &amp; ACCOUNTS">
+                        <defs>
+                            <linearGradient id="nkNavyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#042264"/>
+                                <stop offset="65%" stop-color="#09388e"/>
+                                <stop offset="100%" stop-color="#0b67d1"/>
+                            </linearGradient>
+                            <linearGradient id="nkCyanGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#0848a8"/>
+                                <stop offset="50%" stop-color="#0088ee"/>
+                                <stop offset="100%" stop-color="#19b8ff"/>
+                            </linearGradient>
+                            <linearGradient id="nkSwooshTop" x1="0%" y1="60%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#052b78"/>
+                                <stop offset="55%" stop-color="#027be3"/>
+                                <stop offset="100%" stop-color="#1cc5ff"/>
+                            </linearGradient>
+                            <linearGradient id="nkSwooshBottom" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#042162"/>
+                                <stop offset="70%" stop-color="#073182"/>
+                                <stop offset="100%" stop-color="#0e74de"/>
+                            </linearGradient>
+                        </defs>
 
-            <!-- ডাটা ইনপুট ও এডিট ফর্ম -->
-            <form id="taxForm">
+                        <g transform="translate(8, 6)">
+                            <path d="M 78 34 C 128 4, 186 -3, 198 18 C 204 28, 195 45, 183 56 C 190 42, 191 28, 182 22 C 168 12, 122 20, 78 34 Z" fill="url(#nkSwooshTop)"/>
+                            <path d="M 55 54 C 12 88, -6 125, 14 139 C 34 152, 85 136, 134 103 C 89 126, 46 134, 32 122 C 19 110, 31 80, 55 54 Z" fill="url(#nkSwooshBottom)"/>
+                            <path d="M 105 64 L 146 31 L 126 31 L 126 27 L 166 27 L 166 31 L 154 31 L 122 57 L 158 103 L 169 103 L 169 107 L 135 107 L 135 103 L 142 103 L 111 64 Z" fill="url(#nkCyanGrad)"/>
+                            <path d="M 48 27 L 76 27 L 122 86 L 122 33 L 112 33 L 112 27 L 136 27 L 136 33 L 128 33 L 128 108 L 121 108 L 69 42 L 69 101 L 79 101 L 79 107 L 52 107 L 52 101 L 62 101 L 62 33 L 48 33 Z" fill="url(#nkNavyGrad)"/>
+                            <text x="108" y="136" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="33" fill="#0c8ce9" text-anchor="middle">&amp;</text>
+                        </g>
+
+                        <line x1="224" y1="22" x2="224" y2="132" stroke="#06286e" stroke-width="3"/>
+                        <text x="242" y="75" font-family="'Trebuchet MS', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="52" letter-spacing="1.5" fill="#052568">N.I. KHAN</text>
+                        <text x="242" y="124" font-family="'Trebuchet MS', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="40" letter-spacing="0.8" fill="#052568">&amp; ASSOCIATES</text>
+                        <line x1="538" y1="22" x2="538" y2="132" stroke="#06286e" stroke-width="2.5"/>
+                        <text x="556" y="54" font-family="'Trebuchet MS', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="25" letter-spacing="0.5" fill="#072c75">TAXES</text>
+                        <text x="556" y="88" font-family="'Trebuchet MS', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="25" letter-spacing="0.4" fill="#072c75">COMPANY MATTERS &amp;</text>
+                        <text x="556" y="122" font-family="'Trebuchet MS', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="25" letter-spacing="0.5" fill="#072c75">ACCOUNTS</text>
+                    </svg>
+
+                    <div class="nk-header-visual" aria-hidden="true">
+                        <span style="font-size:24px;">🧾</span>
+                        <div class="nk-chart-bars">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <form id="taxForm" class="nk-form-area">
                 <input type="hidden" id="editDocId">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="assessee">করদাতার নাম (Assessee)</label>
-                        <input type="text" id="assessee" required placeholder="নাম লিখুন">
+
+                <div class="grid-4">
+                    <div class="input-card">
+                        <div class="card-label-row">
+                            <span class="green-icon">👤</span>
+                            <label for="assessee">Assessee Name</label>
+                        </div>
+                        <div class="field-control-box">
+                            <input type="text" id="assessee" required placeholder="Enter Assessee Name">
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="drive">ড্রাইভ/প্রজেক্ট (Drive)</label>
-                        <input type="text" id="drive" placeholder="ড্রাইভের বিবরণ">
+
+                    <div class="input-card">
+                        <div class="card-label-row">
+                            <span class="green-icon">🗄️</span>
+                            <label for="drive">Drawer</label>
+                        </div>
+                        <div class="field-control-box">
+                            <input type="text" id="drive" placeholder="Enter Drawer">
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="tin">TIN নম্বর</label>
-                        <input type="text" id="tin" placeholder="TIN নম্বর">
+
+                    <div class="input-card">
+                        <div class="card-label-row">
+                            <span class="green-icon">🪪</span>
+                            <label for="tin">TIN Number</label>
+                        </div>
+                        <div class="field-control-box">
+                            <input type="text" id="tin" placeholder="Enter TIN Number">
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="circle">সার্কেল (Circle)</label>
-                        <input type="text" id="circle" placeholder="সার্কেল">
+
+                    <div class="input-card">
+                        <div class="card-label-row">
+                            <span class="green-icon">👥</span>
+                            <label for="circle">Circle</label>
+                        </div>
+                        <div class="field-control-box">
+                            <input type="text" id="circle" placeholder="Enter Circle">
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="zone">জোন (Zone)</label>
-                        <input type="text" id="zone" placeholder="জোন">
+                </div>
+
+                <div class="grid-4">
+                    <div class="input-card">
+                        <div class="card-label-row">
+                            <span class="green-icon">🖨️</span>
+                            <label for="zone">Zone</label>
+                        </div>
+                        <div class="field-control-box">
+                            <input type="text" id="zone" placeholder="Enter Zone">
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="returnNo">রিটার্ন নম্বর</label>
-                        <input type="text" id="returnNo" placeholder="রিটার্ন নম্বর">
+
+                    <div class="input-card">
+                        <div class="card-label-row">
+                            <span class="green-icon">📄</span>
+                            <label for="returnNo">Return Number</label>
+                        </div>
+                        <div class="field-control-box">
+                            <input type="text" id="returnNo" placeholder="Enter Return Number">
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="eReturn">e-Return স্ট্যাটাস</label>
-                        <select id="eReturn">
-                            <option value="Yes">Yes</option>
-                            <option value="No">No</option>
-                            <option value="Pending">Pending</option>
-                        </select>
+
+                    <div class="input-card">
+                        <div class="card-label-row">
+                            <span class="green-icon">🔄</span>
+                            <label for="eReturn">e-Return Status</label>
+                        </div>
+                        <div class="field-control-box">
+                            <input type="text" id="eReturn" value="Yes" placeholder="Enter e-Return Status">
+                        </div>
                     </div>
-                    <div class="form-group" style="grid-column: span 2;">
-                        <label for="remarks">মন্তব্য (Remarks)</label>
-                        <input type="text" id="remarks" placeholder="অতিরিক্ত তথ্য">
+
+                    <div class="input-card">
+                        <div class="card-label-row">
+                            <span class="green-icon">💬</span>
+                            <label for="remarks">Remarks</label>
+                        </div>
+                        <div class="field-control-box">
+                            <input type="text" id="remarks" placeholder="Enter Remarks">
+                        </div>
                     </div>
-                    <div class="btn-container">
-                        <button type="submit" id="submitBtn" class="btn-submit">অনলাইন ডাটাবেসে সেভ করুন</button>
-                        <button type="button" id="cancelBtn" class="btn-cancel" onclick="resetForm()">বাতিল করুন</button>
-                    </div>
+                </div>
+
+                <div class="save-action-strip">
+                    <button type="submit" id="submitBtn" class="btn-save-online">
+                        <span>🖨️</span>
+                        <span id="submitBtnText">Save to Online Database</span>
+                    </button>
+                    <button type="button" id="cancelBtn" class="btn-cancel-mode" onclick="resetForm()">Cancel</button>
                 </div>
             </form>
 
-            <!-- সার্চ বার -->
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="নাম অথবা TIN দিয়ে খুঁজুন..." oninput="searchData()">
+            <div class="nk-list-area">
+                <div class="toolbar-row">
+                    <div class="toolbar-left">
+                        <div class="total-counter-box">
+                            <span>👥 Total Assessee(s) :</span>
+                            <span id="totalAssesseeCount" class="count-num">0</span>
+                        </div>
+
+                        <div class="filter-drawer-wrap">
+                            <span class="filter-badge">🗂️ Filter</span>
+                            <select id="drawerFilter" onchange="applyFiltersAndRender()">
+                                <option value="ALL">All Drawers</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="button" id="printBtn" class="btn-print-top" onclick="printByDrawerSerial()">
+                        <span>🖨️</span>
+                        <span>Print</span>
+                    </button>
+                </div>
+
+                <div class="search-bar-wrap">
+                    <span class="search-icon-left">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by Name, TIN, Drawer, Return Number..." oninput="applyFiltersAndRender()">
+                </div>
+
+                <div id="printHeader" class="print-only-header">
+                    <h2>Tax Information Record (Drawer Serial Wise)</h2>
+                    <p id="printMetaText">Sorted by Drawer Serial</p>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Assessee Name</th>
+                                <th>Drawer</th>
+                                <th>TIN</th>
+                                <th>Return Number</th>
+                                <th>Zone</th>
+                                <th>Circle</th>
+                                <th>e-Return Status</th>
+                                <th>Remarks</th>
+                                <th class="th-actions">Manage Setting</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTable">
+                            <tr><td colspan="10" class="no-data">Loading data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
-            <!-- ডাটা টেবিল -->
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>করদাতার নাম</th>
-                            <th>ড্রাইভ</th>
-                            <th>TIN</th>
-                            <th>সার্কেল</th>
-                            <th>জোন</th>
-                            <th>রিটার্ন নং</th>
-                            <th>e-Return</th>
-                            <th>মন্তব্য</th>
-                            <th>অ্যাকশন</th>
-                        </tr>
-                    </thead>
-                    <tbody id="dataTable">
-                        <tr><td colspan="9" class="no-data">ডাটা লোড হচ্ছে...</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <div class="bottom-color-wave"></div>
         </div>
     </div>
 
-    <!-- সবার নিচে ডেভেলপার ফুটার -->
+    <!-- Custom Delete Password Modal -->
+    <div id="deletePasswordModal" class="pw-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwModalTitle">
+        <div class="pw-modal-card" onclick="event.stopPropagation()">
+            <div class="pw-modal-header">
+                <span class="pw-modal-icon">🔒</span>
+                <h3 id="pwModalTitle" class="pw-modal-title">Delete Password Verification</h3>
+            </div>
+            <p class="pw-modal-desc">Enter the 4-digit password to permanently delete this record.</p>
+            <form id="deletePasswordForm">
+                <div class="pw-input-wrap">
+                    <input type="password" id="deletePasswordInput" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="••••">
+                </div>
+                <div id="deletePasswordError" class="pw-error-msg"></div>
+                <div class="pw-modal-actions">
+                    <button type="button" class="pw-btn-cancel" onclick="closeDeletePasswordModal()">Cancel</button>
+                    <button type="submit" class="pw-btn-confirm">Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <footer class="mh-footer-wrapper" id="mh-developer-footer">
         <div class="mh-container">
             <div class="mh-topbar">
@@ -548,18 +1424,17 @@
         </div>
     </footer>
 
-    <!-- Firebase SDKs ও Script -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { 
-            getFirestore, 
-            collection, 
-            addDoc, 
+        import {
+            getFirestore,
+            collection,
+            addDoc,
             updateDoc,
-            onSnapshot, 
-            deleteDoc, 
+            onSnapshot,
+            deleteDoc,
             doc,
-            writeBatch 
+            writeBatch
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -575,7 +1450,10 @@
         const db = getFirestore(app);
         const taxCollection = collection(db, "taxRecords");
 
+        const DELETE_PASSWORD = "1234";
         let taxRecords = [];
+        let openActionRowId = null;
+        let pendingDeleteId = null;
 
         const initialOldData = [
             {"drive": "1", "assessee": "Shaikh Nazrul Islam", "tin": "2886 9380 3054", "circle": "54", "zone": "3", "returnNo": "65", "remarks": "OUT"},
@@ -583,6 +1461,124 @@
             {"drive": "1", "assessee": "G.M. Khorshed Alam", "tin": "5622 2372 1805", "circle": "186", "zone": "9", "returnNo": "13", "remarks": ""},
             {"drive": "1", "assessee": "Rawshan Ara Kabir", "tin": "7603 6977 7389", "circle": "499", "zone": "23", "returnNo": "52", "remarks": ""}
         ];
+
+        const SVG_SETTING_GEAR = `
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3.2"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>`;
+
+        const SVG_EDIT_BADGE = `
+            <svg class="action-badge-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <linearGradient id="editBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="55%" stop-color="#0284c7"/>
+                        <stop offset="100%" stop-color="#1e3a8a"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="24" cy="24" r="22" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                <circle cx="24" cy="24" r="18" fill="url(#editBlueGrad)"/>
+                <rect x="14" y="13" width="15" height="21" rx="2.5" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+                <line x1="18" y1="11.5" x2="18" y2="15" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="21.5" y1="11.5" x2="21.5" y2="15" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="25" y1="11.5" x2="25" y2="15" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="17.5" y1="19" x2="25.5" y2="19" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                <line x1="17.5" y1="23.5" x2="23" y2="23.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                <path d="M23.5 29.5 L32 21 L35.5 24.5 L27 33 L22.5 34 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.2" stroke-linejoin="round"/>
+            </svg>`;
+
+        const SVG_DELETE_BADGE = `
+            <svg class="action-badge-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="24" cy="24" r="22" fill="#ef6b5b"/>
+                <circle cx="19" cy="16.5" r="5" fill="#ffffff"/>
+                <path d="M10.5 31 C10.5 25.5, 27.5 25.5, 27.5 31 L27.5 33 L10.5 33 Z" fill="#ffffff"/>
+                <rect x="26" y="23.5" width="11" height="12.5" rx="2" fill="#ffffff" stroke="#ef6b5b" stroke-width="1.2"/>
+                <rect x="25" y="21" width="13" height="2.6" rx="1.2" fill="#ffffff"/>
+                <rect x="29.2" y="19" width="4.6" height="2.2" rx="1" fill="#ffffff"/>
+                <line x1="29" y1="26.5" x2="29" y2="33" stroke="#ef6b5b" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="31.5" y1="26.5" x2="31.5" y2="33" stroke="#ef6b5b" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="34" y1="26.5" x2="34" y2="33" stroke="#ef6b5b" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>`;
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function compareDrawerSerial(a, b) {
+            const da = String(a.drive ?? '').trim();
+            const dbVal = String(b.drive ?? '').trim();
+            const na = Number(da);
+            const nb = Number(dbVal);
+            const isNumA = da !== '' && !Number.isNaN(na);
+            const isNumB = dbVal !== '' && !Number.isNaN(nb);
+
+            if (isNumA && isNumB) {
+                if (na !== nb) return na - nb;
+            } else if (isNumA && !isNumB) {
+                return -1;
+            } else if (!isNumA && isNumB) {
+                return 1;
+            } else if (da !== dbVal) {
+                return da.localeCompare(dbVal, undefined, { numeric: true });
+            }
+
+            return String(a.assessee ?? '').localeCompare(String(b.assessee ?? ''));
+        }
+
+        function updateDrawerFilterOptions() {
+            const selectEl = document.getElementById("drawerFilter");
+            const currentVal = selectEl.value;
+            const uniqueDrawers = Array.from(
+                new Set(taxRecords.map(r => String(r.drive ?? '').trim()).filter(d => d !== ''))
+            ).sort((a, b) => {
+                const na = Number(a);
+                const nb = Number(b);
+                if (!Number.isNaN(na) && !Number.isNaN(nb)) return na - nb;
+                return a.localeCompare(b, undefined, { numeric: true });
+            });
+
+            selectEl.innerHTML = `<option value="ALL">All Drawers</option>`;
+            uniqueDrawers.forEach(d => {
+                const opt = document.createElement("option");
+                opt.value = d;
+                opt.textContent = `Drawer ${d}`;
+                selectEl.appendChild(opt);
+            });
+
+            if (Array.from(selectEl.options).some(o => o.value === currentVal)) {
+                selectEl.value = currentVal;
+            } else {
+                selectEl.value = "ALL";
+            }
+        }
+
+        function getFilteredSortedRecords() {
+            const selectedDrawer = document.getElementById('drawerFilter').value;
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            return taxRecords
+                .filter(item => {
+                    const drawerVal = String(item.drive ?? '').trim();
+                    if (selectedDrawer !== "ALL" && drawerVal !== selectedDrawer) {
+                        return false;
+                    }
+                    if (!query) return true;
+
+                    const nameMatch = item.assessee && String(item.assessee).toLowerCase().includes(query);
+                    const tinMatch = item.tin && String(item.tin).toLowerCase().includes(query);
+                    const drawerMatch = item.drive && String(item.drive).toLowerCase().includes(query);
+                    const returnMatch = item.returnNo && String(item.returnNo).toLowerCase().includes(query);
+
+                    return Boolean(nameMatch || tinMatch || drawerMatch || returnMatch);
+                })
+                .sort(compareDrawerSerial);
+        }
 
         async function autoUploadOldData() {
             const batch = writeBatch(db);
@@ -598,7 +1594,7 @@
             try {
                 await batch.commit();
             } catch (error) {
-                console.error("ডাটা ইমপোর্টে সমস্যা: ", error);
+                console.error("Error importing initial data: ", error);
             }
         }
 
@@ -612,11 +1608,43 @@
             snapshot.forEach((doc) => {
                 taxRecords.push({ id: doc.id, ...doc.data() });
             });
-            displayData(taxRecords);
+            updateDrawerFilterOptions();
+            applyFiltersAndRender();
         }, (error) => {
-            console.error("ডাটা লোড করতে সমস্যা হয়েছে: ", error);
-            document.getElementById('dataTable').innerHTML = `<tr><td colspan="9" class="no-data" style="color:red;">ডাটা কানেক্ট করা সম্ভব হয়নি! API Key বা Rules চেক করুন।</td></tr>`;
+            console.error("Error loading data: ", error);
+            document.getElementById('dataTable').innerHTML = `<tr><td colspan="10" class="no-data" style="color:red;">Unable to connect to database! Check API Key or Rules.</td></tr>`;
         });
+
+        function closeAllActionMenus() {
+            openActionRowId = null;
+            document.querySelectorAll('.row-action-menu.open').forEach(menu => {
+                menu.classList.remove('open');
+            });
+            document.querySelectorAll('.btn-row-setting[aria-expanded="true"]').forEach(btn => {
+                btn.setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.row-action-box')) {
+                closeAllActionMenus();
+            }
+        });
+
+        window.toggleRowActions = function(event, id) {
+            event.stopPropagation();
+            const targetMenu = document.getElementById(`action-menu-${id}`);
+            const targetBtn = document.getElementById(`setting-btn-${id}`);
+            const willOpen = targetMenu && !targetMenu.classList.contains('open');
+
+            closeAllActionMenus();
+
+            if (willOpen && targetMenu) {
+                targetMenu.classList.add('open');
+                if (targetBtn) targetBtn.setAttribute('aria-expanded', 'true');
+                openActionRowId = id;
+            }
+        };
 
         document.getElementById('taxForm').addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -629,26 +1657,27 @@
                 circle: document.getElementById('circle').value.trim(),
                 zone: document.getElementById('zone').value.trim(),
                 returnNo: document.getElementById('returnNo').value.trim(),
-                eReturn: document.getElementById('eReturn').value,
+                eReturn: document.getElementById('eReturn').value.trim() || "Yes",
                 remarks: document.getElementById('remarks').value.trim()
             };
 
             try {
                 if (docId) {
                     await updateDoc(doc(db, "taxRecords", docId), recordData);
-                    alert("তথ্য সফলভাবে আপডেট করা হয়েছে!");
+                    alert("Record updated successfully!");
                 } else {
                     recordData.createdAt = new Date();
                     await addDoc(taxCollection, recordData);
-                    alert("নতুন তথ্য সফলভাবে সেভ করা হয়েছে!");
+                    alert("New record saved successfully!");
                 }
                 resetForm();
             } catch (error) {
-                alert("সমস্যা হয়েছে: " + error.message);
+                alert("Error: " + error.message);
             }
         });
 
         window.editRecord = function(id) {
+            closeAllActionMenus();
             const item = taxRecords.find(r => r.id === id);
             if (!item) return;
 
@@ -662,9 +1691,8 @@
             document.getElementById('eReturn').value = item.eReturn || 'Yes';
             document.getElementById('remarks').value = item.remarks || '';
 
-            document.getElementById('submitBtn').innerText = "তথ্য আপডেট করুন";
-            document.getElementById('submitBtn').style.backgroundColor = "#dd6b20";
-            document.getElementById('cancelBtn').style.display = "block";
+            document.getElementById('submitBtnText').innerText = "Update Record";
+            document.getElementById('cancelBtn').style.display = "inline-block";
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
@@ -672,57 +1700,162 @@
         window.resetForm = function() {
             document.getElementById('taxForm').reset();
             document.getElementById('editDocId').value = '';
-            document.getElementById('submitBtn').innerText = "অনলাইন ডাটাবেসে সেভ করুন";
-            document.getElementById('submitBtn').style.backgroundColor = "#2b6cb0";
+            document.getElementById('eReturn').value = 'Yes';
+            document.getElementById('submitBtnText').innerText = "Save to Online Database";
             document.getElementById('cancelBtn').style.display = "none";
         };
 
-        window.displayData = function(dataToRender = taxRecords) {
+        window.applyFiltersAndRender = function() {
+            const rows = getFilteredSortedRecords();
+            document.getElementById('totalAssesseeCount').innerText = rows.length;
+
             const tableBody = document.getElementById('dataTable');
             tableBody.innerHTML = '';
 
-            if (dataToRender.length === 0) {
-                tableBody.innerHTML = `<tr><td colspan="9" class="no-data">কোনো তথ্য পাওয়া যায়নি!</td></tr>`;
+            if (rows.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="10" class="no-data">No records found!</td></tr>`;
                 return;
             }
 
-            dataToRender.forEach((item) => {
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td><strong>${item.assessee || '-'}</strong></td>
-                    <td>${item.drive || '-'}</td>
-                    <td>${item.tin || '-'}</td>
-                    <td>${item.circle || '-'}</td>
-                    <td>${item.zone || '-'}</td>
-                    <td>${item.returnNo || '-'}</td>
-                    <td>${item.eReturn || '-'}</td>
-                    <td>${item.remarks || '-'}</td>
-                    <td>
-                        <button class="btn-edit" onclick="editRecord('${item.id}')">এডিট</button>
-                        <button class="btn-delete" onclick="deleteRecord('${item.id}')">ডিলিট</button>
+            rows.forEach((item, index) => {
+                const safeId = escapeHtml(item.id);
+                const statusVal = item.eReturn || 'Yes';
+                const safeStatus = escapeHtml(statusVal);
+                const statusBadge = statusVal.toLowerCase() === 'yes'
+                    ? `<span class="status-pill-yes">✓ ${safeStatus}</span>`
+                    : `<span class="status-pill-other">${safeStatus}</span>`;
+
+                const isOpen = openActionRowId === item.id;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td class="col-name">${escapeHtml(item.assessee || '-')}</td>
+                    <td>${escapeHtml(item.drive || '-')}</td>
+                    <td>${escapeHtml(item.tin || '-')}</td>
+                    <td>${escapeHtml(item.returnNo || '-')}</td>
+                    <td>${escapeHtml(item.zone || '-')}</td>
+                    <td>${escapeHtml(item.circle || '-')}</td>
+                    <td>${statusBadge}</td>
+                    <td>${escapeHtml(item.remarks || '-')}</td>
+                    <td class="td-actions">
+                        <div class="row-action-box">
+                            <button type="button" id="setting-btn-${safeId}" class="btn-row-setting" aria-expanded="${isOpen}" onclick="toggleRowActions(event, '${safeId}')">
+                                ${SVG_SETTING_GEAR}
+                                <span>SETTING</span>
+                            </button>
+                            <div id="action-menu-${safeId}" class="row-action-menu ${isOpen ? 'open' : ''}">
+                                <button type="button" class="btn-row-edit" onclick="editRecord('${safeId}')">
+                                    ${SVG_EDIT_BADGE}
+                                    <span>Edit</span>
+                                </button>
+                                <button type="button" class="btn-row-delete" onclick="deleteRecord('${safeId}')">
+                                    ${SVG_DELETE_BADGE}
+                                    <span>Delete</span>
+                                </button>
+                            </div>
+                        </div>
                     </td>
                 `;
-                tableBody.appendChild(row);
+                tableBody.appendChild(tr);
             });
         };
 
-        window.deleteRecord = async function(id) {
-            if (confirm("আপনি কি নিশ্চিত যে এই রেকর্ডটি মুছে ফেলতে চান?")) {
-                try {
-                    await deleteDoc(doc(db, "taxRecords", id));
-                } catch (error) {
-                    alert("ডাটা মুছে ফেলা সম্ভব হয়নি: " + error.message);
-                }
-            }
+        function openDeletePasswordModal(id) {
+            pendingDeleteId = id;
+            const modal = document.getElementById('deletePasswordModal');
+            const input = document.getElementById('deletePasswordInput');
+            const errorEl = document.getElementById('deletePasswordError');
+
+            input.value = '';
+            input.classList.remove('error');
+            errorEl.textContent = '';
+            modal.classList.add('open');
+
+            setTimeout(() => {
+                input.focus();
+            }, 30);
+        }
+
+        window.closeDeletePasswordModal = function() {
+            pendingDeleteId = null;
+            const modal = document.getElementById('deletePasswordModal');
+            const input = document.getElementById('deletePasswordInput');
+            const errorEl = document.getElementById('deletePasswordError');
+
+            modal.classList.remove('open');
+            input.value = '';
+            input.classList.remove('error');
+            errorEl.textContent = '';
         };
 
-        window.searchData = function() {
-            const query = document.getElementById('searchInput').value.toLowerCase().trim();
-            const filtered = taxRecords.filter(item => 
-                (item.assessee && item.assessee.toLowerCase().includes(query)) || 
-                (item.tin && item.tin.toLowerCase().includes(query))
-            );
-            displayData(filtered);
+        document.getElementById('deletePasswordModal').addEventListener('click', function() {
+            closeDeletePasswordModal();
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modal = document.getElementById('deletePasswordModal');
+                if (modal && modal.classList.contains('open')) {
+                    closeDeletePasswordModal();
+                }
+            }
+        });
+
+        document.getElementById('deletePasswordForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            if (!pendingDeleteId) return;
+
+            const input = document.getElementById('deletePasswordInput');
+            const errorEl = document.getElementById('deletePasswordError');
+            const enteredPassword = input.value.trim();
+
+            if (enteredPassword !== DELETE_PASSWORD) {
+                input.classList.add('error');
+                errorEl.textContent = "Incorrect password! Enter the 4-digit password.";
+                input.value = '';
+                input.focus();
+                return;
+            }
+
+            const targetId = pendingDeleteId;
+            closeDeletePasswordModal();
+
+            try {
+                await deleteDoc(doc(db, "taxRecords", targetId));
+            } catch (error) {
+                alert("Failed to delete record: " + error.message);
+            }
+        });
+
+        window.deleteRecord = function(id) {
+            closeAllActionMenus();
+            if (!confirm("Are you sure you want to delete this record?")) {
+                return;
+            }
+            openDeletePasswordModal(id);
+        };
+
+        window.printByDrawerSerial = function() {
+            const rows = getFilteredSortedRecords();
+            if (rows.length === 0) {
+                alert("There is no data to print!");
+                return;
+            }
+            const selectedDrawer = document.getElementById('drawerFilter').value;
+            const query = document.getElementById('searchInput').value.trim();
+            const filterInfo = selectedDrawer === "ALL" ? "All Drawers (Serial 1, 2, 3...)" : `Drawer ${selectedDrawer}`;
+            const searchInfo = query ? ` | Search: "${query}"` : "";
+            document.getElementById('printMetaText').innerText =
+                `Total: ${rows.length} | ${filterInfo}${searchInfo}`;
+
+            setTimeout(() => {
+                try {
+                    window.print();
+                } catch (err) {
+                    alert("Printing is blocked in this view. Please open the file in a browser (Chrome) to print.");
+                }
+            }, 100);
         };
     </script>
 </body>
