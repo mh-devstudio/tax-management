@@ -66,13 +66,6 @@
             margin-bottom: 14px;
         }
 
-        .grid-5 {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
-            margin-bottom: 14px;
-        }
-
         .input-card {
             background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
             border: 1.5px solid #22c55e;
@@ -689,14 +682,9 @@
             border-top: 2px solid #86efac;
         }
 
-        .print-only-header {
+        .print-only-row,
+        .print-only-end {
             display: none;
-        }
-
-        @media (max-width: 1120px) {
-            .grid-5 {
-                grid-template-columns: repeat(3, 1fr);
-            }
         }
 
         @media (max-width: 980px) {
@@ -705,15 +693,8 @@
             }
         }
 
-        @media (max-width: 680px) {
-            .grid-5 {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
         @media (max-width: 560px) {
-            .grid-4,
-            .grid-5 {
+            .grid-4 {
                 grid-template-columns: 1fr;
             }
         }
@@ -1085,27 +1066,48 @@
             .pw-modal-backdrop {
                 display: none !important;
             }
-            .print-only-header {
-                display: block !important;
-                text-align: center;
-                margin-bottom: 12px;
-                padding-bottom: 8px;
-                border-bottom: 2px solid #000;
-            }
-            .print-only-header h2 {
-                font-size: 20px;
-                color: #000;
-            }
-            .print-only-header p {
-                font-size: 12px;
-                color: #333;
-                margin-top: 3px;
+            .nk-list-area {
+                padding: 0 !important;
             }
             .table-wrap {
-                border: 1px solid #000 !important;
+                border: none !important;
                 overflow: visible !important;
             }
-            thead th {
+            table {
+                border-collapse: collapse !important;
+                width: 100% !important;
+            }
+            thead {
+                display: table-header-group !important;
+            }
+            tr {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .print-only-row {
+                display: table-row !important;
+            }
+            .print-only-row th.print-banner-cell {
+                background: #ffffff !important;
+                color: #000000 !important;
+                border: none !important;
+                border-bottom: 2px solid #000000 !important;
+                padding: 0 0 8px 0 !important;
+                text-align: center !important;
+            }
+            .print-only-row h2 {
+                font-size: 19px;
+                font-weight: 800;
+                color: #000000;
+                margin: 0;
+            }
+            .print-only-row p {
+                font-size: 11px;
+                font-weight: 600;
+                color: #222222;
+                margin-top: 3px;
+            }
+            thead tr.col-headers-row th {
                 background: #e2e8f0 !important;
                 color: #000000 !important;
                 border: 1px solid #000 !important;
@@ -1116,6 +1118,19 @@
                 border: 1px solid #000 !important;
                 color: #000000 !important;
                 background: #ffffff !important;
+            }
+            .print-only-end {
+                display: block !important;
+                text-align: center;
+                font-size: 14px;
+                font-weight: 800;
+                letter-spacing: 2px;
+                color: #000000;
+                margin-top: 16px;
+                padding-top: 8px;
+                border-top: 1.5px dashed #000000;
+                break-inside: avoid;
+                page-break-inside: avoid;
             }
         }
     </style>
@@ -1344,7 +1359,7 @@
                     </div>
                 </div>
 
-                <div class="grid-5">
+                <div class="grid-4">
                     <div class="input-card">
                         <div class="card-label-row">
                             <span class="green-icon">🖨️</span>
@@ -1362,16 +1377,6 @@
                         </div>
                         <div class="field-control-box">
                             <input type="text" id="returnNo" placeholder="Enter Return Number">
-                        </div>
-                    </div>
-
-                    <div class="input-card">
-                        <div class="card-label-row">
-                            <span class="green-icon">🔄</span>
-                            <label for="eReturn">e-Return Status</label>
-                        </div>
-                        <div class="field-control-box">
-                            <input type="text" id="eReturn" value="Yes" placeholder="Enter e-Return Status">
                         </div>
                     </div>
 
@@ -1429,18 +1434,19 @@
 
                 <div class="search-bar-wrap">
                     <span class="search-icon-left">🔍</span>
-                    <input type="text" id="searchInput" placeholder="Search by Name, TIN, Drawer, Return Number (#1, #21)..." oninput="applyFiltersAndRender()">
-                </div>
-
-                <div id="printHeader" class="print-only-header">
-                    <h2>Tax Information Record (Drawer Serial Wise)</h2>
-                    <p id="printMetaText">Sorted by Drawer Serial</p>
+                    <input type="text" id="searchInput" placeholder="Search by Name, TIN, Drawer, or #1 for Return Number..." oninput="applyFiltersAndRender()">
                 </div>
 
                 <div class="table-wrap">
                     <table>
                         <thead>
-                            <tr>
+                            <tr id="printHeaderRow" class="print-only-row">
+                                <th colspan="8" class="print-banner-cell">
+                                    <h2>Tax Information Record (Drawer Serial Wise)</h2>
+                                    <p id="printMetaText">Sorted by Drawer Serial</p>
+                                </th>
+                            </tr>
+                            <tr class="col-headers-row">
                                 <th>#</th>
                                 <th>Assessee Name</th>
                                 <th>Drawer</th>
@@ -1448,16 +1454,17 @@
                                 <th>Return Number</th>
                                 <th>Zone</th>
                                 <th>Circle</th>
-                                <th>e-Return Status</th>
                                 <th>Remarks</th>
                                 <th class="th-actions">Manage Setting</th>
                             </tr>
                         </thead>
                         <tbody id="dataTable">
-                            <tr><td colspan="10" class="no-data">Loading data...</td></tr>
+                            <tr><td colspan="9" class="no-data">Loading data...</td></tr>
                         </tbody>
                     </table>
                 </div>
+
+                <div class="print-only-end">— THE END —</div>
             </div>
 
             <div class="bottom-color-wave"></div>
@@ -1670,6 +1677,16 @@
                 .replace(/'/g, '&#39;');
         }
 
+        function formatRemarksBadge(remarksVal) {
+            const trimmed = String(remarksVal ?? '').trim();
+            if (!trimmed) return '-';
+            const safeRemarks = escapeHtml(trimmed);
+            if (trimmed.toLowerCase() === 'out') {
+                return `<span class="status-pill-other">${safeRemarks}</span>`;
+            }
+            return `<span class="status-pill-yes">✓ ${safeRemarks}</span>`;
+        }
+
         function compareDrawerSerial(a, b) {
             const da = String(a.drive ?? '').trim();
             const dbVal = String(b.drive ?? '').trim();
@@ -1736,7 +1753,7 @@
                     if (isHashReturnSearch) {
                         if (!returnQuery) return true;
                         const itemReturnNo = String(item.returnNo ?? '').trim().toLowerCase();
-                        return itemReturnNo === returnQuery || itemReturnNo.includes(returnQuery);
+                        return itemReturnNo === returnQuery;
                     }
 
                     const nameMatch = item.assessee && String(item.assessee).toLowerCase().includes(query);
@@ -1755,7 +1772,6 @@
                 const docRef = doc(collection(db, "taxRecords"));
                 batch.set(docRef, {
                     ...item,
-                    eReturn: item.eReturn || "Yes",
                     password: item.password || "",
                     createdAt: new Date()
                 });
@@ -1782,7 +1798,7 @@
             applyFiltersAndRender();
         }, (error) => {
             console.error("Error loading data: ", error);
-            document.getElementById('dataTable').innerHTML = `<tr><td colspan="10" class="no-data" style="color:red;">Unable to connect to database! Check API Key or Rules.</td></tr>`;
+            document.getElementById('dataTable').innerHTML = `<tr><td colspan="9" class="no-data" style="color:red;">Unable to connect to database! Check API Key or Rules.</td></tr>`;
         });
 
         function closeAllActionMenus() {
@@ -1827,7 +1843,6 @@
                 circle: document.getElementById('circle').value.trim(),
                 zone: document.getElementById('zone').value.trim(),
                 returnNo: document.getElementById('returnNo').value.trim(),
-                eReturn: document.getElementById('eReturn').value.trim() || "Yes",
                 remarks: document.getElementById('remarks').value.trim(),
                 password: document.getElementById('password').value.trim()
             };
@@ -1859,7 +1874,6 @@
             document.getElementById('circle').value = item.circle || '';
             document.getElementById('zone').value = item.zone || '';
             document.getElementById('returnNo').value = item.returnNo || '';
-            document.getElementById('eReturn').value = item.eReturn || 'Yes';
             document.getElementById('remarks').value = item.remarks || '';
             document.getElementById('password').value = item.password || '';
 
@@ -1892,7 +1906,6 @@
         window.resetForm = function() {
             document.getElementById('taxForm').reset();
             document.getElementById('editDocId').value = '';
-            document.getElementById('eReturn').value = 'Yes';
             document.getElementById('password').value = '';
             document.getElementById('submitBtnText').innerText = "Save to Online Database";
             document.getElementById('cancelBtn').style.display = "none";
@@ -1906,18 +1919,13 @@
             tableBody.innerHTML = '';
 
             if (rows.length === 0) {
-                tableBody.innerHTML = `<tr><td colspan="10" class="no-data">No records found!</td></tr>`;
+                tableBody.innerHTML = `<tr><td colspan="9" class="no-data">No records found!</td></tr>`;
                 return;
             }
 
             rows.forEach((item, index) => {
                 const safeId = escapeHtml(item.id);
-                const statusVal = item.eReturn || 'Yes';
-                const safeStatus = escapeHtml(statusVal);
-                const statusBadge = statusVal.toLowerCase() === 'yes'
-                    ? `<span class="status-pill-yes">✓ ${safeStatus}</span>`
-                    : `<span class="status-pill-other">${safeStatus}</span>`;
-
+                const remarksBadge = formatRemarksBadge(item.remarks);
                 const isOpen = openActionRowId === item.id;
 
                 const tr = document.createElement('tr');
@@ -1929,8 +1937,7 @@
                     <td>${escapeHtml(item.returnNo || '-')}</td>
                     <td>${escapeHtml(item.zone || '-')}</td>
                     <td>${escapeHtml(item.circle || '-')}</td>
-                    <td>${statusBadge}</td>
-                    <td>${escapeHtml(item.remarks || '-')}</td>
+                    <td>${remarksBadge}</td>
                     <td class="td-actions">
                         <div class="row-action-box">
                             <button type="button" id="setting-btn-${safeId}" class="btn-row-setting" aria-expanded="${isOpen}" onclick="toggleRowActions(event, '${safeId}')">
